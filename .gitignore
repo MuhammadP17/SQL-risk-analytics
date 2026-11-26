@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / OS / session junk
+.idea/
+.vscode/
+.Rhistory
+.RData
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Regenerable outputs — never commit
+data/processed/
+returns.csv
+stocks.csv
+
+# Scratch screenshots at root only
+/*.png
