@@ -29,7 +29,8 @@ WITH joint_universe AS (
 SELECT
 	--Not too sure what to select here, and from where etc.
 	date, universe, agg_simple_return, n_constituents
-	from agg_returns;
+	from agg_returns
+	order by date;
 
 
 
