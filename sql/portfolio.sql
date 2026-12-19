@@ -27,11 +27,8 @@ WITH joint_universe AS (
 		group by date
 )
 SELECT
-	--Not too sure what to select here, and from where etc.
+	--Our final view
 	date, universe, agg_simple_return, n_constituents
 	from agg_returns
 	order by date;
 
-
-
-  --Checks come later, Bounds to make sure weighted means don't fall outside min/max of the stocks. And Independence of results.
