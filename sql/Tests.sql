@@ -2,7 +2,7 @@
 select *
 from portfolio_returns pr 
 where pr.agg_simple_return is null;
---Should return no rows.
+
 
 --Test to check for grain uniqueness.
 select count(*)
@@ -10,27 +10,31 @@ from portfolio_returns pr
 group by (date, universe)
 having count(*) > 1;
 
---Verify shape of the data and constituent counts for the 2 universes.
---First Shariah.
+
+--Verify shape of the data and constituent counts for the Shariah universe.
 select count(*), min(n_constituents), max(n_constituents)  from portfolio_returns pr where (pr.universe in ('Shariah')) having (max(n_constituents) > 180 or min(n_constituents) < 179);
 
---Then Conventional
+--Verify shape of the data and constituent counts for the Conventional universe.
 select count(*), min(n_constituents), max(n_constituents)  from portfolio_returns pr where (pr.universe in ('Conventional')) having (max(n_constituents) > 434 or min(n_constituents) < 433);
+
 
 --Now we verify by date the data (only should be 2 log returns per date.)
 select date from portfolio_returns pr group by pr."date" having count(*) != 2;
 
+
 --Check how many distinct dates we have
 select count( distinct date) from portfolio_returns pr having count(distinct date) != 2567;
 
+
 --Check that none of our dates are weekends
 select extract(dow from date) from portfolio_returns pr where( (extract(dow from date) =6) or (extract(dow from date) = 0) );
+
 
 --Label check for universe column
 select pr.universe  from portfolio_returns pr where(universe not in ('Conventional', 'Shariah'));
 
 
---Bounds check for conventional first.
+--Bounds check for conventional universe first.
 select pr.date, pr.agg_simple_return, lb, ub
 from(
 	select
