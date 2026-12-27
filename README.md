@@ -45,20 +45,22 @@ You need Docker and Python 3.13.
 │   ├── raw/
 │   │   ├── TidalFG_Holdings_SPUS.csv
 │   │   └── sp500_cleaned_returns_final.csv
-│   ├── Transform.py
 │   ├── Load.py
 │   ├── Reconcile.py
 │   ├── Runner.py
+│   ├── Transform.py
 │   └── corrections.csv
 ├── sql/
-│   ├── schema.sql
+│   ├── Tests.sql
 │   ├── portfolio.sql
-│   └── Tests.sql
+│   └── schema.sql
+├── .dockerignore
 ├── .env.example
-├── compose.yaml
+├── .gitignore
 ├── Dockerfile
-├── requirements.txt
-└── README.md
+├── README.md
+├── compose.yaml
+└── requirements.txt
 ```
 
 ## Status
